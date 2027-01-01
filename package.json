@@ -1,7 +1,7 @@
 {
-  "name": "fixmytext",
+  "name": "textresolver",
   "version": "1.0.0",
-  "description": "fixmytextApp",
+  "description": "Assistant de rédaction avec Codex CLI",
   "homepage": "https://github.com/ZAHFOUF/FixMyText#readme",
   "bugs": {
     "url": "https://github.com/ZAHFOUF/FixMyText/issues"
@@ -13,12 +13,43 @@
   "license": "ISC",
   "author": "Younes Zahfouf",
   "type": "commonjs",
-  "main": "main.js",
+  "main": "dist/main.js",
   "scripts": {
-     "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc && node build.mjs",
+    "start": "npm run build && set \"ELECTRON_RUN_AS_NODE=\" && electron .",
+    "test": "tsc && esbuild tests/core.ts --bundle --platform=node --outfile=out/tests.cjs && node --test out/tests.cjs",
+    "dist": "npm run build && electron-builder --win nsis --x64"
   },
   "devDependencies": {
-    "electron": "^45.8.3"
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "productName": "TextResolver",
+  "build": {
+    "appId": "com.zahfouf.textresolver",
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "dist/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "npmRebuild": false
   }
 }
