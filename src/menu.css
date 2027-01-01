@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 6px;
+  color: #1b2138;
+  font:
+    14px "Segoe UI Variable",
+    "Segoe UI",
+    sans-serif;
+  user-select: none;
+}
+main {
+  background: white;
+  border: 1px solid #dcdaf4;
+  box-shadow: 0 2px 6px #28226628;
+  border-radius: 17px;
+  display: flex;
+  padding: 9px;
+  gap: 8px;
+  height: calc(100vh - 12px);
+}
+aside {
+  padding: 2px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: white;
+  background: linear-gradient(145deg, #8374ff, #4932d3);
+  width: 35px;
+  height: 35px;
+  font: bold 25px Georgia;
+  border-radius: 11px;
+  box-shadow: 0 3px 6px #4932d325;
+}
+.logo svg {
+  width: 13px;
+  height: 13px;
+  position: absolute;
+  right: 2px;
+  bottom: 5px;
+  fill: white;
+  color: white;
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+nav,
+p {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+button,
+strong,
+.progress {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+  height: 40px;
+}
+button {
+  color: inherit;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  padding: 0 10px;
+  width: 100%;
+}
+button:hover {
+  color: #5133cd;
+  background: #f1efff;
+}
+button:active {
+  background: #e8e4ff;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #6149db;
+}
+nav svg:last-child {
+  margin-left: auto;
+  width: 14px;
+  color: #9397af;
+}
+span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.close {
+  width: 25px;
+  height: 25px;
+  padding: 4px;
+  margin-top: 6px;
+}
+.close svg {
+  color: #777f99;
+}
+strong {
+  height: 30px;
+}
+small {
+  color: #666d8a;
+}
+p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex: 1;
+  margin: 7px 0;
+  user-select: text;
+}
+.copy {
+  background: #5946df;
+  color: white;
+  width: fit-content;
+  height: 32px;
+  padding: 0 13px;
+}
+.copy svg {
+  color: inherit;
+}
+.progress {
+  margin: auto 0;
+}
+.progress svg {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid #e8e7f2;
+  padding-top: 12px;
+}
+form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+form small {
+  font-weight: 400;
+}
+form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  resize: none;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  padding: 9px 10px;
+  border: 1px solid #dedcec;
+  border-radius: 9px;
+}
+form textarea:focus {
+  outline: 2px solid #dcd7ff;
+  border-color: #8576ed;
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.buttons button {
+  width: auto;
+  height: 34px;
+  padding: 0 14px;
+}
+.buttons button:first-child {
+  background: #f2efff;
+  color: #4932d3;
+}
+[role="alert"] {
+  color: #a72936;
+  max-height: 34px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #087859;
+}
+.success svg {
+  color: inherit;
+}

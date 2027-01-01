@@ -1,16 +1,30 @@
 # TextResolver
 
-Application Windows x64 de correction, reformulation et traduction. Electron lance Codex CLI en arrière-plan. Le texte est saisi manuellement et le résultat se copie à la demande.
+Application Windows x64 de correction, reformulation et traduction. Electron lance Codex CLI en arrière-plan. Saisissez du texte dans l’application ou sélectionnez-le dans une autre fenêtre Windows.
 
 ## Utiliser l’application
 
-1. Lancez `out/TextResolver Setup 1.0.0.exe` et suivez l’assistant NSIS. Ce build local est non signé. Pour essayer l’application sans installation, conservez tout le dossier `out/win-unpacked` et ouvrez `TextResolver.exe`.
+1. Lancez `out/TextResolver Setup 1.1.0.exe` et suivez l’assistant NSIS. Ce build local est non signé. Pour essayer l’application sans installation, conservez tout le dossier `out/win-unpacked` et ouvrez `TextResolver.exe`.
 2. Installez séparément [Codex CLI](https://developers.openai.com/codex/cli/) si nécessaire. Avec Node.js et npm, utilisez `npm install -g @openai/codex`. Vérifiez `codex --version` dans un nouveau terminal.
 3. Lancez TextResolver. Cliquez sur **Se connecter** et terminez le flux officiel dans le navigateur. Vous pouvez aussi lancer `codex login` dans un terminal et vérifier `codex login status`. Les identifiants restent gérés par Codex.
 4. Si nécessaire, ouvrez **Configuration**, indiquez le chemin complet de l’exécutable de confiance, testez la connexion puis enregistrez. `where.exe codex` permet de retrouver les installations. Si le PATH a changé, redémarrez l’application.
 5. Dans **Text Resolver**, choisissez une action, saisissez votre texte puis cliquez sur **Exécuter**. **Annuler** interrompt le processus et ses descendants. **Copier** place la réponse dans le presse-papiers Windows.
 
 Le CLI s’exécute localement et peut transmettre le contenu au service IA configuré. Un accès réseau et un compte disposant des droits nécessaires peuvent être requis. Les diagnostics peuvent contenir votre texte. Relisez-les avant tout partage.
+
+## Menu de sélection Windows
+
+Gardez TextResolver ouvert ou réduit. Sélectionnez du texte dans une autre application et appuyez sur **Ctrl + Alt + R**. Cliquez sur une action. Le menu reste sans focus et affiche la progression. Échap ou la croix annulent le traitement. Un clic extérieur ferme le menu. Si une demande est en cours, elle continue et son résultat est présenté avec **Copier**, sans remplacement.
+
+Dans **Configuration → Après une action du menu Windows**, choisissez **Remplacement automatique** (valeur par défaut, `resultMode: "replace"`) ou **Afficher le résultat et affiner** (`resultMode: "review"`). Le second mode laisse le document intact. Chaque résultat est copié automatiquement. Le bouton **Copier** renouvelle la copie et ferme la fenêtre.
+
+**Relancer** sans consigne réexécute l’action sur la sélection initiale. Pour affiner la dernière version, ajoutez une consigne et cliquez sur **Relancer** ou appuyez sur **Ctrl + Entrée**. La demande reprend le prompt initial, la dernière proposition et la nouvelle consigne. Les relances restent en mode aperçu. Fermer la fenêtre met fin au suivi.
+
+Dans **Configuration → Raccourci Windows**, saisissez par exemple `Ctrl+Shift+F8` puis enregistrez. Un champ vide désactive le raccourci. Si la combinaison est occupée, choisissez-en une autre. Le fichier [defaults.json](defaults.json) centralise les valeurs initiales, les actions et les prompts. Après modification, reconstruisez le projet. Un profil existant garde ses réglages et reçoit les champs manquants de la migration. Pour réappliquer tous les réglages du projet, utilisez la restauration des valeurs par défaut, qui écrase les personnalisations.
+
+Le menu utilise les mêmes actions, consignes de langue, modèle, arguments et délai que la fenêtre principale. Seul le texte sélectionné est inséré dans le prompt. Koffi appelle les API Windows x64 depuis le processus principal. Le raccourci simule Ctrl+C. En mode automatique, TextResolver copie la réponse et envoie directement Ctrl+V dans la fenêtre d’origine si elle est toujours active. Gardez la sélection en place. Aucun second Ctrl+C ne vérifie la sélection. Si vous déplacez le curseur, le collage peut se faire à ce nouvel emplacement. La fenêtre affiche la réponse et indique si Ctrl+V a été envoyé.
+
+Le menu apparaît près du curseur de saisie ou, à défaut, du pointeur. Un éditeur en lecture seule peut ignorer le collage.
 
 ## Configuration
 
@@ -23,7 +37,7 @@ Le CLI s’exécute localement et peut transmettre le contenu au service IA conf
 
 ## Développer et générer l’installateur
 
-Sous Windows x64, avec Node.js 24 LTS ou 26 et npm, depuis la racine du dépôt dans PowerShell, exécutez les commandes suivantes. Le premier build nécessite Internet pour télécharger Electron et les outils NSIS.
+Sous Windows x64 avec Node.js 24 LTS ou 26 et npm, depuis la racine du dépôt dans PowerShell, exécutez les commandes suivantes. Le premier build nécessite Internet pour télécharger Electron et les outils NSIS.
 
 ```powershell
 npm.cmd ci

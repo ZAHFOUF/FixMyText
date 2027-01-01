@@ -443,6 +443,40 @@ function App() {
                   Codex CLI
                 </h2>
                 {pathField}
+                <label>
+                  Raccourci Windows
+                  <input
+                    placeholder="Désactivé"
+                    value={draft.shortcut}
+                    onChange={(e) => change({ shortcut: e.target.value })}
+                  />
+                </label>
+                <small>
+                  Combinez Ctrl, Alt ou Shift avec une lettre, un chiffre ou F1
+                  à F12. Videz le champ pour désactiver le menu.
+                </small>
+                <label>
+                  Après une action du menu Windows
+                  <select
+                    value={draft.resultMode}
+                    onChange={(e) =>
+                      change({
+                        resultMode:
+                          e.target.value === "replace" ? "replace" : "review",
+                      })
+                    }
+                  >
+                    <option value="replace">Remplacement automatique</option>
+                    <option value="review">
+                      Afficher le résultat et affiner
+                    </option>
+                  </select>
+                </label>
+                <small>
+                  {draft.resultMode === "replace"
+                    ? "Ctrl + V est envoyé directement. Gardez la sélection et la fenêtre actives pendant le traitement."
+                    : "Le texte d’origine reste intact. Copiez le résultat ou relancez avec une consigne."}
+                </small>
                 <div className="fields">
                   <label>
                     Modèle

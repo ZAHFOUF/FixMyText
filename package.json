@@ -1,6 +1,6 @@
 {
   "name": "textresolver",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Assistant de rédaction avec Codex CLI",
   "homepage": "https://github.com/ZAHFOUF/FixMyText#readme",
   "bugs": {
@@ -27,11 +27,11 @@
     "electron": "^45.8.3",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
-    "prettier": "^3.10.3",
-    "typescript": "^5.9.3",
     "lucide-react": "^1.98.0",
+    "prettier": "^3.10.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
   },
   "productName": "TextResolver",
   "build": {
@@ -40,7 +40,8 @@
       "output": "out"
     },
     "files": [
-      "dist/**/*"
+      "dist/**/*",
+      "!dist/Selection.exe"
     ],
     "win": {
       "target": "nsis",
@@ -50,6 +51,12 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
-    "npmRebuild": false
+    "npmRebuild": false,
+    "asarUnpack": [
+      "node_modules/@koromix/**/*"
+    ]
+  },
+  "dependencies": {
+    "koffi": "^3.6.0"
   }
 }

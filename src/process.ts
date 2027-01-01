@@ -3,6 +3,9 @@ import { join } from "node:path";
 
 export class Operations {
   private current?: AbortController;
+  get busy() {
+    return !!this.current;
+  }
   cancel() {
     this.current?.abort();
   }

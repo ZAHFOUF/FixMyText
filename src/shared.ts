@@ -5,6 +5,8 @@ export interface Action {
 }
 export interface Settings {
   provider: "codex";
+  shortcut: string;
+  resultMode: "replace" | "review";
   path: string;
   args: string[];
   model: string;
@@ -36,3 +38,22 @@ export const allowedFlags = [
   "--color=never",
   "--color=auto",
 ];
+
+export type MenuState =
+  | { kind: "actions"; actions: Pick<Action, "id" | "name">[] }
+  | { kind: "loading" | "error"; text: string }
+  | {
+      kind: "result";
+      text: string;
+      copied: boolean;
+      paste?: "sent" | "changed" | "failed";
+      issue?: string;
+      instruction?: string;
+    };
+export interface MenuBridge {
+  listen: (fn: (state: MenuState) => void) => void;
+  retry: (instruction: string) => void;
+  choose: (id: string) => void;
+  close: () => void;
+  copy: () => void;
+}

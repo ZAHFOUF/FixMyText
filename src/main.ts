@@ -1,10 +1,11 @@
 import { app, BrowserWindow, ipcMain, shell } from "electron";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { defaults, load, save } from "./config";
+import { popup } from "./popup";
+import { defaults, load, save, validate } from "./config";
 import { Codex } from "./codex";
 import { Operations } from "./process";
-import { prompt } from "./prompt";
+import { prompt, revisionPrompt, type Revision } from "./prompt";
 import type { Bridge, Settings, Status } from "./shared";
 
 const operations = new Operations();
@@ -28,9 +29,29 @@ else
         nodeIntegration: false,
       },
     });
+    const execute = (id: string, text: string, revision?: Revision) =>
+      operations.exclusive((signal) =>
+        new Codex(settings).execute(
+          revisionPrompt(prompt(settings, id, text), revision),
+          signal,
+        ),
+      );
+    const menu = popup(() => settings, operations, execute);
+    try {
+      menu.bind(settings.shortcut);
+    } catch (e) {
+      warning = (e as Error).message;
+    }
     const persist = (value: Settings) =>
       operations.exclusive(async () => {
-        settings = await save(file, value);
+        const next = validate(value);
+        menu.bind(next.shortcut);
+        try {
+          settings = await save(file, next);
+        } catch (e) {
+          menu.bind(settings.shortcut);
+          throw e;
+        }
         warning = undefined;
         return settings;
       });
@@ -48,10 +69,7 @@ else
       reset: () => persist(defaults),
       check: (path) => detect(path),
       login: (path) => detect(path, true),
-      execute: (id, text) =>
-        operations.exclusive((signal) =>
-          new Codex(settings).execute(prompt(settings, id, text), signal),
-        ),
+      execute: (id, text) => execute(id, text),
       cancel: async () => operations.cancel(),
       instructions: () =>
         shell.openExternal("https://developers.openai.com/codex/cli/"),
@@ -68,7 +86,10 @@ else
     }
     win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
     win.webContents.on("will-navigate", (e) => e.preventDefault());
-    win.on("close", () => operations.cancel());
+    win.on("close", () => {
+      menu.dispose();
+      operations.cancel();
+    });
     app.on("second-instance", () => {
       if (win.isMinimized()) win.restore();
       win.focus();

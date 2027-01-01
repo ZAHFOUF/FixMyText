@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defaults, load, save, validate } from "../src/config";
 import { locate, Codex } from "../src/codex";
-import { prompt } from "../src/prompt";
+import { prompt, revisionPrompt } from "../src/prompt";
 import { Operations } from "../src/process";
 
 test("persistance, validation et fichier illisible", async (t) => {
@@ -119,4 +119,57 @@ test("annulation et exclusion mutuelle", async () => {
   setTimeout(() => ops.cancel(), 150);
   await assert.rejects(task, /annulée/);
   assert.equal(await ops.exclusive(async () => 1), 1);
+});
+
+test("migration du raccourci et conservation des actions personnalisées", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "tr-migrate-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = join(dir, "settings.json");
+  const { shortcut, ...legacy } = defaults;
+  legacy.actions = [
+    { id: "custom", name: "Français", template: "En français : {{text}}" },
+  ];
+  legacy.defaultAction = "custom";
+  await writeFile(file, JSON.stringify(legacy));
+  const { settings, warning } = await load(file);
+  assert.equal(warning, undefined);
+  assert.deepEqual(settings, { ...legacy, shortcut });
+  assert.equal(prompt(settings, "custom", "essai"), "En français : essai");
+  await save(file, { ...settings, shortcut: "alt + ctrl + f8" });
+  assert.equal((await load(file)).settings.shortcut, "Ctrl+Alt+F8");
+  assert.equal(validate({ ...settings, shortcut: "" }).shortcut, "");
+  for (const bad of [
+    "R",
+    "Ctrl+Ctrl+R",
+    "Ctrl+",
+    "Ctrl+F13",
+    "Ctrl+Alt+Delete",
+  ])
+    assert.throws(() => validate({ ...settings, shortcut: bad }));
+});
+
+test("mode de résultat et consigne complémentaire", () => {
+  const initial = prompt(defaults, defaults.defaultAction, "Le texte initial");
+  assert.equal(
+    validate({ ...defaults, resultMode: undefined as never }).resultMode,
+    defaults.resultMode,
+  );
+  assert.equal(
+    validate({ ...defaults, resultMode: "review" }).resultMode,
+    "review",
+  );
+  assert.throws(() => validate({ ...defaults, resultMode: "autre" as never }));
+  assert.equal(
+    revisionPrompt(initial, { previous: "Version 1", instruction: " " }),
+    initial,
+  );
+  const next = revisionPrompt(initial, {
+    previous: "Version 1",
+    instruction: "Plus court",
+  });
+  assert.ok(
+    next.startsWith(initial) &&
+      next.includes("Version 1") &&
+      next.endsWith("Plus court"),
+  );
 });
