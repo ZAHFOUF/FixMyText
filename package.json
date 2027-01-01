@@ -1,29 +1,24 @@
 {
-  "name": "wxt-react-starter",
-  "version": "0.0.0",
-  "private": true,
-  "description": "manifest.json description",
-  "type": "module",
-  "scripts": {
-    "dev": "wxt",
-    "dev:firefox": "wxt -b firefox",
-    "build": "wxt build",
-    "build:firefox": "wxt build -b firefox",
-    "zip": "wxt zip",
-    "zip:firefox": "wxt zip -b firefox",
-    "compile": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+  "name": "fixmytext",
+  "version": "1.0.0",
+  "description": "fixmytextApp",
+  "homepage": "https://github.com/ZAHFOUF/FixMyText#readme",
+  "bugs": {
+    "url": "https://github.com/ZAHFOUF/FixMyText/issues"
   },
-  "dependencies": {
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZAHFOUF/FixMyText.git"
+  },
+  "license": "ISC",
+  "author": "Younes Zahfouf",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+     "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@wxt-dev/module-react": "^1.1.5",
-    "typescript": "^5.9.3",
-    "web-ext": "^10.5.0",
-    "wxt": "^0.21.3"
+    "electron": "^45.8.3"
   }
 }
